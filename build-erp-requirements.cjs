@@ -183,4 +183,7 @@ const cleanups=[
 ['依据V8.12整理当前有效需求：直接数量计费、拣货库位价格、打包件型与三边之和分列、不限范围新增修复、统计去工作量、三档数据权限、钉钉审批及扩展结构。','定义拣货、打包成本计费、配置审批、费用统计、数据权限及扩展要求。']
 ];
 for(const [before,after] of cleanups)finalHtml=finalHtml.split(before).join(after);
+finalHtml=finalHtml.replace('入口：仓库管理 → 计费配置管理。','入口：运营系统 → 仓库系统 → 仓库费用管理 → 计费配置。')
+ .replace('<h2>1. 需求概述</h2>','<h2>1. 需求概述</h2><p>菜单层级：运营系统 → 仓库系统 → 仓库费用管理。仓库费用管理下包含计费配置、费用统计两个页面。</p>')
+ .replace('<h2>3. 仓库费用统计</h2>','<h2>3. 仓库费用统计</h2><p>入口：运营系统 → 仓库系统 → 仓库费用管理 → 费用统计。</p>');
 for(const p of ['docs/erp-v8/requirements-v5.0.html','docs/erp-v8/requirements.html','docs/requirements.html','C:/Users/Jing/Documents/工作室/outputs/仓库成本计费与费用统计_需求文档V5.0_20261201.html'])fs.writeFileSync(p,finalHtml);console.log('Generated V5.0 requirements, '+finalHtml.length+' characters');
