@@ -123,4 +123,37 @@ const css=`*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;bac
 const entry=`<section id="prototype"><h2>原型入口与文档基线</h2><p>需求版本 V5.0｜日期 2026-12-01｜原型基线 V8.12。本期为直接数量计费，不采用旧工作量版文档。业务需求见下文；未确定的来源和联调口径集中列于第12章。</p><div class="links"><a class="primary" href="${base}index.html?v=8.12" target="_blank" rel="noopener">打开计费配置原型</a><a href="${base}fees.html?v=8.12" target="_blank" rel="noopener">打开费用统计原型</a><a href="${base}warehouse-billing-offline.zip">下载离线原型</a></div><div class="prototype-embed"><details><summary>在文档内查看计费配置原型</summary><iframe class="prototype-frame" loading="lazy" title="V8.12 计费配置原型" src="${base}index.html?v=8.12"></iframe></details><details><summary>在文档内查看费用统计原型</summary><iframe class="prototype-frame" loading="lazy" title="V8.12 仓库费用统计原型" src="${base}fees.html?v=8.12"></iframe></details></div></section>`;
 const html=`<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>仓库成本计费与费用统计｜需求文档 V5.0</title><style>${css}</style></head><body><aside><strong>仓库成本计费需求</strong><small>V5.0 · 原型V8.12</small><a href="#prototype">原型入口</a>${sections.map(s=>`<a href="#${s.id}">${s.title}</a>`).join('')}</aside><main><header><button onclick="window.print()">打印 / 另存为PDF</button><div class="meta">需求文档 V5.0 · 2026-12-01</div><h1>仓库成本计费与费用统计</h1><p>本期：拣货、打包直接数量计费。模块结构支持后续节点与收入业务接入。</p></header>${entry}${sections.map(s=>`<section id="${s.id}"><h2>${s.title}</h2>${s.body}</section>`).join('')}<div class="foot">仓库成本计费与费用统计 · V5.0 · 原型基线V8.12 · 2026-12-01</div></main></body></html>`;
 if(fs.existsSync('docs/requirements.html')&&!fs.existsSync('docs/requirements-v4.0.html'))fs.copyFileSync('docs/requirements.html','docs/requirements-v4.0.html');
-for(const p of ['docs/erp-v8/requirements-v5.0.html','docs/erp-v8/requirements.html','docs/requirements.html','C:/Users/Jing/Documents/工作室/outputs/仓库成本计费与费用统计_需求文档V5.0_20261201.html'])fs.writeFileSync(p,html);console.log('Generated V5.0 requirements, '+html.length+' characters');
+let finalHtml=html;
+const cleanups=[
+['原型入口与文档基线','相关原型'],
+['需求版本 V5.0｜日期 2026-12-01｜原型基线 V8.12。本期为直接数量计费，不采用旧工作量版文档。业务需求见下文；未确定的来源和联调口径集中列于第12章。',''],
+['V5.0 · 原型V8.12','需求文档 V5.0'],
+[' · 原型基线V8.12',''],
+['本期开放计费配置管理和仓库费用统计。原型保留的收入入口不纳入本期业务验收。费用统计不提供收入、毛利或工作量页签，不展示工作量、总工作量或导出工作量。','本期包含计费配置管理和仓库费用统计，业务范围为拣货、打包成本计费。'],
+['旧版拣货库位价格缺失迁移为0，保留原有金额。',''],
+['不能用订单数、款数、件数相加作为收费依据。',''],
+['当前拣货原型要求有效有限上限，不将打包的不限规则扩展到拣货。','上限必填且为有限数值。'],
+['按当前原型定义，取订单商品中最大单件长＋宽＋高。','取订单商品中最大单件长＋宽＋高。'],
+['拆列不改变同时匹配关系。',''],
+['不出现先填上限的报错，',''],
+['不能为允许新增而静默改写旧行。',''],
+['不再维护单内件数、款数作为自由条件；由订单件型限制收费形式。','由订单件型确定收费维度。'],
+['当前原型不开放本月或未来月份。','可选月份为已结束的自然月。'],
+['不展示工作量、总工作量、折算系数或导出工作量。',''],
+['仅实际计费数量与费用；无工作量列或标签。','展示实际计费数量与费用。'],
+['以上为开发验收要求，不代表正式WMS、钉钉与服务端权限已完成上线验收。',''],
+['12. 待确认事项与交付边界','12. 待确认事项'],
+['当前原型依据','待明确内容'],
+['原型以一次计算传入一个难度与一个单件实重，计三维数量；尚未定义同任务多个商品属性不同时的分摊/取值方式。','同一任务包含多个商品，且商品难度或实重不同时，需要明确计价粒度和属性取值方式。'],
+['不能自行用最大、平均或任意SKU替代。',''],
+['原型标注采用订单商品中最大单件长宽高之和。','三边之和暂按订单商品中最大单件长宽高之和定义。'],
+['确认使用钉钉审批；流程编码、审批人、抄送、回调字段未提供。','钉钉审批的流程编码、审批人、抄送规则及回调字段。'],
+['按已完成作业核算；用户已删除页面计算时机开关。','已完成作业的同步频率、计算调度及历史修正机制。'],
+['任务同步频率、实时或批量调度、撤销/冲正、延迟批准补算与跨期处理需确认，不在页面重新增加切换入口。','明确实时或批量计算、撤销/冲正、延迟批准补算与跨期处理规则。'],
+['本需求定义正式系统能力；现有静态原型仅承载交互与规则表达。','WMS接口、身份认证、权限服务及审批回调的接口协议。'],
+['具体接口、登录态、数据权限、回调和幂等需研发落实；不能把可点击原型视为真实接入已完成。','联调前明确字段映射、鉴权方式、异常码与幂等键。'],
+['变更记录','文档记录'],
+['依据V8.12整理当前有效需求：直接数量计费、拣货库位价格、打包件型与三边之和分列、不限范围新增修复、统计去工作量、三档数据权限、钉钉审批及扩展结构。','定义拣货、打包成本计费、配置审批、费用统计、数据权限及扩展要求。']
+];
+for(const [before,after] of cleanups)finalHtml=finalHtml.split(before).join(after);
+for(const p of ['docs/erp-v8/requirements-v5.0.html','docs/erp-v8/requirements.html','docs/requirements.html','C:/Users/Jing/Documents/工作室/outputs/仓库成本计费与费用统计_需求文档V5.0_20261201.html'])fs.writeFileSync(p,finalHtml);console.log('Generated V5.0 requirements, '+finalHtml.length+' characters');
