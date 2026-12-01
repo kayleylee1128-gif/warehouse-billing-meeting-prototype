@@ -1,1 +1,1 @@
-require('./build-workload-requirements.cjs');
+require('./build-erp-requirements.cjs');
