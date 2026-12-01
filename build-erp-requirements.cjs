@@ -123,7 +123,34 @@ const css=`*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;bac
 const entry=`<section id="prototype"><h2>原型入口与文档基线</h2><p>需求版本 V5.0｜日期 2026-12-01｜原型基线 V8.12。本期为直接数量计费，不采用旧工作量版文档。业务需求见下文；未确定的来源和联调口径集中列于第12章。</p><div class="links"><a class="primary" href="${base}index.html?v=8.12" target="_blank" rel="noopener">打开计费配置原型</a><a href="${base}fees.html?v=8.12" target="_blank" rel="noopener">打开费用统计原型</a><a href="${base}warehouse-billing-offline.zip">下载离线原型</a></div><div class="prototype-embed"><details><summary>在文档内查看计费配置原型</summary><iframe class="prototype-frame" loading="lazy" title="V8.12 计费配置原型" src="${base}index.html?v=8.12"></iframe></details><details><summary>在文档内查看费用统计原型</summary><iframe class="prototype-frame" loading="lazy" title="V8.12 仓库费用统计原型" src="${base}fees.html?v=8.12"></iframe></details></div></section>`;
 const html=`<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>仓库成本计费与费用统计｜需求文档 V5.0</title><style>${css}</style></head><body><aside><strong>仓库成本计费需求</strong><small>V5.0 · 原型V8.12</small><a href="#prototype">原型入口</a>${sections.map(s=>`<a href="#${s.id}">${s.title}</a>`).join('')}</aside><main><header><button onclick="window.print()">打印 / 另存为PDF</button><div class="meta">需求文档 V5.0 · 2026-12-01</div><h1>仓库成本计费与费用统计</h1><p>本期：拣货、打包直接数量计费。模块结构支持后续节点与收入业务接入。</p></header>${entry}${sections.map(s=>`<section id="${s.id}"><h2>${s.title}</h2>${s.body}</section>`).join('')}<div class="foot">仓库成本计费与费用统计 · V5.0 · 原型基线V8.12 · 2026-12-01</div></main></body></html>`;
 if(fs.existsSync('docs/requirements.html')&&!fs.existsSync('docs/requirements-v4.0.html'))fs.copyFileSync('docs/requirements.html','docs/requirements-v4.0.html');
-let finalHtml=html;
+const source=Object.fromEntries(sections.map(s=>[s.id,s]));
+const sub=(id,title,body=source[id].body)=>`<div id="${id}" class="subsection"><h3>${title}</h3>${body}</div>`;
+const demote=(body,prefix)=>body.replace(/<h3>\d+\.(\d+) ([^<]+)<\/h3>/g,(_,n,title)=>`<h4>${prefix}.${n} ${title}</h4>`);
+const feeModules=source.statistics.body
+ .replace('<h3>9.1 总览与筛选</h3>','<h4 id="overview">3.3.1 仓库费用总览与筛选</h4>')
+ .replace('<h3>9.2 视图字段</h3>','<h4 id="fee-details">3.3.2 仓库费用详情与下钻</h4>')
+ .replace('<h3>9.3 导出与异常</h3>','<h4 id="fee-export">3.3.3 导出与异常处理</h4>');
+const groups=[
+ {id:'scope',title:'1. 需求概述',body:source.scope.body},
+ {id:'configuration',title:'2. 计费配置',body:'<p>配置人员从仓库列表进入，维护生效日期和节点收费规则，提交钉钉审批。审批通过后按生效时间执行，历史配置通过计费记录追溯。</p>'
+  +sub('list','2.1 仓库配置列表与维护入口')+sub('editor','2.2 配置通用规则')
+  +sub('pick','2.3 拣货收费配置',demote(source.pick.body,'2.3'))
+  +sub('pack','2.4 打包收费配置',demote(source.pack.body,'2.4'))
+  +sub('approval','2.5 审批、生效与记录')},
+ {id:'expenses',title:'3. 仓库费用统计',body:'<p>获取已完成作业数据，按作业完成时间匹配生效配置并归档费用。查询时先应用数据权限，再展示汇总、人员明细与费用流水；下钻和导出沿用同一权限范围。</p>'
+  +sub('data','3.1 数据获取、费用计算与归档')
+  +sub('permission','3.2 权限说明','<h4>3.2.1 功能权限与仓库范围</h4><p>进入仓库费用统计须具备该模块的查看权限。导出须另有导出权限。仓库范围限定为当前用户获授权的仓库，人员范围按下述授权确定；两者同时生效。</p><h4>3.2.2 人员数据范围</h4>'+source.permission.body.replace(`${t(['入口','控制要求'],[])}`,'').replace('<p>多项授权并存','<h4>3.2.3 查询、下钻及导出权限控制</h4><p>多项授权并存'))
+  +sub('statistics','3.3 页面模块',feeModules)},
+ {id:'extension',title:'4. 扩展结构',body:source.extension.body},
+ {id:'acceptance',title:'5. 验收标准',body:source.acceptance.body},
+ {id:'open',title:'6. 待确认事项',body:source.open.body}
+];
+const oldSections=sections.map(s=>`<section id="${s.id}"><h2>${s.title}</h2>${s.body}</section>`).join('');
+const newSections=groups.map(s=>`<section id="${s.id}"><h2>${s.title}</h2>${s.body}</section>`).join('');
+const oldNav=sections.map(s=>`<a href="#${s.id}">${s.title}</a>`).join('');
+const subnav={configuration:[['list','2.1 维护入口'],['editor','2.2 通用规则'],['pick','2.3 拣货配置'],['pack','2.4 打包配置'],['approval','2.5 审批与记录']],expenses:[['data','3.1 数据获取与归档'],['permission','3.2 权限说明'],['statistics','3.3 页面模块']]};
+const newNav=groups.map(s=>`<a href="#${s.id}">${s.title}</a>`+(subnav[s.id]||[]).map(([id,title])=>`<a class="subnav" href="#${id}">${title}</a>`).join('')).join('');
+let finalHtml=html.replace(oldSections,newSections).replace(oldNav,newNav).replace('</style>','h4{font-size:14px;color:#355477;margin:22px 0 10px}.subsection{scroll-margin-top:24px;margin-top:32px;padding-top:8px;border-top:1px solid #e6edf5}.subnav{padding-left:22px;font-size:12px}h4{break-after:avoid}</style>');
 const cleanups=[
 ['原型入口与文档基线','相关原型'],
 ['需求版本 V5.0｜日期 2026-12-01｜原型基线 V8.12。本期为直接数量计费，不采用旧工作量版文档。业务需求见下文；未确定的来源和联调口径集中列于第12章。',''],
