@@ -81,9 +81,9 @@ add('statistics','9. 仓库费用统计与下钻',`<h3>9.1 总览与筛选</h3><
 ['拣货二级列表','员工、工号、订单数、库位数、SKU款数、SKU件数、费用。库位、SKU按任务去重后累加。'],
 ['打包二级列表','员工、工号、订单类型、订单件型、订单数、SKU款数、SKU件数、费用。订单类型展示订单上的仓库订单类型名称，筛选选项沿用同一业务枚举。按员工＋类型编码＋件型分组；另支持类型、件型筛选。单品类也保留实际SKU款数，但不因此增加款数费用。'],
 ['按员工汇总','员工、完成单量、参与节点、费用。人员必须在有效数据权限内。'],
-['二级入口','点击拣货或打包展开对应人员费用明细，再次点击收起；点击订单数查看该分组订单及费用依据。'],
-['费用流水','点击节点或员工金额进入。继承仓库、日期、节点和人员条件，可按单据号查询；显示完成时间、业务单据、人员、节点、计费数量、版本和费用。'],
-['原始依据','点击业务单据查看来源记录、库位、SKU、件数、尺寸重量、难度、命中范围、全部计费维度单价、版本和公式。关闭保留筛选。']])}<p>不展示工作量、总工作量、折算系数或导出工作量。节点费用合计、员工费用合计与当前仓库筛选总费用相等。历史月费用累计逐笔金额，不用当前单价乘月度数量反算。</p><h3>9.3 导出与异常</h3><p>提供节点/员工汇总、节点人员费用明细、订单明细及费用流水导出。按钮为导出或导出明细，导出全部匹配结果，跨分页且复用数据权限。</p><p>明细导出包含节点专属数量与价格。拣货包含库位数、库位单价、款数、件数及相应单价；打包保留类型、件型及实际收费依据。流水保留版本、命中条件、公式、币种和金额。文件名包含仓库、月份及类型；CSV按UTF-8输出并转义公式与特殊字符。</p>${t(['情况','反馈/恢复'],[
+['二级入口','点击拣货或打包展开对应人员费用明细，再次点击收起；订单数为只读数字。右侧操作栏提供查看单据，点击打开统一单据抽屉，带入该行节点、员工以及打包的订单类型与件型。'],
+['费用流水','费用金额只读。点击节点、员工汇总或节点人员明细行右侧的查看单据进入统一抽屉，继承仓库、日期、节点与人员条件，打包人员行同时继承类型与件型。抽屉支持业务单据号、员工筛选；员工选项限定上层可见数据范围。默认选中入口员工，切换或选择全部员工仍受上层条件和数据权限限制。显示完成时间、业务单据、员工、作业节点、SKU款数、SKU件数、计价版本、费用和计算公式；拣货另显示库位数，打包另显示订单类型与件型。数量、金额、分页及导出随筛选同步更新。'],
+['原始依据','单据数量、费用及公式统一在抽屉展示，不再提供员工订单数的独立弹窗。点击业务单据查看来源记录、库位、SKU、件数、尺寸重量、难度、命中范围、全部计费维度单价、版本和公式。关闭保留筛选。']])}<p>不展示工作量、总工作量、折算系数或导出工作量。节点费用合计、员工费用合计与当前仓库筛选总费用相等。历史月费用累计逐笔金额，不用当前单价乘月度数量反算。</p><h3>9.3 导出与异常</h3><p>提供节点/员工汇总、节点人员费用明细、订单明细及费用流水导出。按钮为导出或导出明细，导出全部匹配结果，跨分页且复用数据权限。</p><p>明细导出包含节点专属数量与价格。拣货包含库位数、库位单价、款数、件数及相应单价；打包保留类型、件型及实际收费依据。流水保留版本、命中条件、公式、币种和金额。文件名包含仓库、月份及类型；CSV按UTF-8输出并转义公式与特殊字符。</p>${t(['情况','反馈/恢复'],[
 ['无数据','显示空态，不套用其他人费用或虚构金额。'],
 ['加载失败','保留筛选，提示重试；失败不显示成0元。'],
 ['计算异常','缺版本、来源属性、人员或有效数量时保留原因和原始引用，不进入正常费用合计。'],
@@ -119,10 +119,10 @@ add('open','12. 待确认事项与交付边界',`${t(['待确认项','当前原�
 ['钉钉流程','确认使用钉钉审批；流程编码、审批人、抄送、回调字段未提供。','联调前完成配置与状态映射。前端不得直接审批。'],
 ['组织归属时间','支持本人、组织人员及全部用户权限；组织关系采用查询时还是作业发生时，尚未明确。','影响调岗、离职后的可见范围与历史查询，需权限负责人确认。'],
 ['计算时机与历史修正','按已完成作业核算；用户已删除页面计算时机开关。','任务同步频率、实时或批量调度、撤销/冲正、延迟批准补算与跨期处理需确认，不在页面重新增加切换入口。'],
-['WMS与权限接入','本需求定义正式系统能力；现有静态原型仅承载交互与规则表达。','具体接口、登录态、数据权限、回调和幂等需研发落实；不能把可点击原型视为真实接入已完成。']])}<h3>变更记录</h3>${t(['日期','变更编号','内容'],[['2026-12-01','V5.0','依据V8.13整理当前有效需求：直接数量计费、拣货库位价格、打包件型与三边之和分列、不限范围新增修复、统计去工作量、三档数据权限、钉钉审批及扩展结构。']])}`);
+['WMS与权限接入','本需求定义正式系统能力；现有静态原型仅承载交互与规则表达。','具体接口、登录态、数据权限、回调和幂等需研发落实；不能把可点击原型视为真实接入已完成。']])}<h3>变更记录</h3>${t(['日期','变更编号','内容'],[['2026-12-01','V5.0','依据V8.14整理当前有效需求：直接数量计费、拣货库位价格、打包件型与三边之和分列、不限范围新增修复、统计去工作量、三档数据权限、钉钉审批及扩展结构。']])}`);
 const css=`*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f4f6fa;color:#26364c;font:14px/1.85 "Segoe UI","Microsoft YaHei",sans-serif}aside{position:fixed;inset:0 auto 0 0;width:236px;padding:28px 20px;background:#17263d;color:#fff;overflow:auto}aside strong{display:block;font-size:17px;margin-bottom:4px}aside small{display:block;color:#b2c3dc;margin-bottom:22px}aside a{display:block;color:#cfdbec;text-decoration:none;padding:7px 8px;border-radius:4px;font-size:13px}aside a:hover{background:#263e60;color:#fff}main{margin-left:236px;padding:30px 42px 50px;max-width:1540px}header,section{background:white;border:1px solid #e0e7f0;border-radius:9px;padding:28px 32px;margin-bottom:20px}h1{font-size:30px;line-height:1.4;margin:10px 0 14px;color:#172b48}h2{font-size:21px;margin:0 0 20px;color:#183556}h3{font-size:16px;margin:24px 0 12px;color:#2b4c75}p{margin:10px 0}small,.meta{color:#6b7d97}.links{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0}.links a,button{border:1px solid #cdd9eb;background:#fff;border-radius:5px;padding:8px 14px;color:#285fae;text-decoration:none;cursor:pointer}.links a.primary{background:#2563eb;color:white;border-color:#2563eb}header button{float:right}.table-wrap{overflow:auto;margin:16px 0}table{border-collapse:collapse;width:100%;min-width:680px;font-size:13px}th,td{border:1px solid #dfe7f1;padding:11px 14px;vertical-align:top;text-align:left}th{background:#f2f6fc;color:#355477;font-weight:600}td:first-child{min-width:115px;font-weight:500}tr:nth-child(even) td{background:#fcfdff}.formula,.key{background:#edf4ff;border-left:3px solid #4b80d3;padding:16px 20px;border-radius:3px;margin:18px 0;font-weight:500;color:#244b80}.example{background:#f7f9fc;padding:12px 16px;border-radius:4px}.prototype-frame{display:block;width:100%;height:760px;border:1px solid #d9e3ef;border-radius:6px;margin-top:16px}summary{cursor:pointer;color:#2b5f9c;padding:8px 0;font-weight:500}section{scroll-margin-top:20px}.foot{text-align:center;font-size:12px;color:#72839b}a{color:#245fb1}@media(max-width:900px){aside{position:static;width:auto}aside a{display:inline-block}main{margin:0;padding:16px}header,section{padding:22px 18px}.prototype-frame{height:600px}}@media print{@page{size:A4;margin:15mm}body{background:white;font-size:10pt}aside,header button,.prototype-embed{display:none}main{margin:0;padding:0;max-width:none}header,section{border:0;padding:0;margin:0 0 20px;break-before:auto}h2,h3{break-after:avoid}table{min-width:0;font-size:9pt}tr{break-inside:avoid}thead{display:table-header-group}a{color:#243650;text-decoration:none}.links{display:block}.links a{display:block;border:0;padding:2px}.table-wrap{overflow:visible}}`;
-const entry=`<section id="prototype"><h2>原型入口与文档基线</h2><p>需求版本 V5.0｜日期 2026-12-01｜原型基线 V8.13。本期为直接数量计费，不采用旧工作量版文档。业务需求见下文；未确定的来源和联调口径集中列于第12章。</p><div class="links"><a class="primary" href="${base}index.html?v=8.13" target="_blank" rel="noopener">打开计费配置原型</a><a href="${base}fees.html?v=8.13" target="_blank" rel="noopener">打开费用统计原型</a><a href="${base}warehouse-billing-offline.zip">下载离线原型</a></div><div class="prototype-embed"><details><summary>在文档内查看计费配置原型</summary><iframe class="prototype-frame" loading="lazy" title="V8.13 计费配置原型" src="${base}index.html?v=8.13"></iframe></details><details><summary>在文档内查看费用统计原型</summary><iframe class="prototype-frame" loading="lazy" title="V8.13 仓库费用统计原型" src="${base}fees.html?v=8.13"></iframe></details></div></section>`;
-const html=`<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>仓库成本计费与费用统计｜需求文档 V5.0</title><style>${css}</style></head><body><aside><strong>仓库成本计费需求</strong><small>V5.0 · 原型V8.13</small><a href="#prototype">原型入口</a>${sections.map(s=>`<a href="#${s.id}">${s.title}</a>`).join('')}</aside><main><header><button onclick="window.print()">打印 / 另存为PDF</button><div class="meta">需求文档 V5.0 · 2026-12-01</div><h1>仓库成本计费与费用统计</h1><p>本期：拣货、打包直接数量计费。模块结构支持后续节点与收入业务接入。</p></header>${entry}${sections.map(s=>`<section id="${s.id}"><h2>${s.title}</h2>${s.body}</section>`).join('')}<div class="foot">仓库成本计费与费用统计 · V5.0 · 原型基线V8.13 · 2026-12-01</div></main></body></html>`;
+const entry=`<section id="prototype"><h2>原型入口与文档基线</h2><p>需求版本 V5.0｜日期 2026-12-01｜原型基线 V8.14。本期为直接数量计费，不采用旧工作量版文档。业务需求见下文；未确定的来源和联调口径集中列于第12章。</p><div class="links"><a class="primary" href="${base}index.html?v=8.14" target="_blank" rel="noopener">打开计费配置原型</a><a href="${base}fees.html?v=8.14" target="_blank" rel="noopener">打开费用统计原型</a><a href="${base}warehouse-billing-offline.zip">下载离线原型</a></div><div class="prototype-embed"><details><summary>在文档内查看计费配置原型</summary><iframe class="prototype-frame" loading="lazy" title="V8.14 计费配置原型" src="${base}index.html?v=8.14"></iframe></details><details><summary>在文档内查看费用统计原型</summary><iframe class="prototype-frame" loading="lazy" title="V8.14 仓库费用统计原型" src="${base}fees.html?v=8.14"></iframe></details></div></section>`;
+const html=`<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>仓库成本计费与费用统计｜需求文档 V5.0</title><style>${css}</style></head><body><aside><strong>仓库成本计费需求</strong><small>V5.0 · 原型V8.14</small><a href="#prototype">原型入口</a>${sections.map(s=>`<a href="#${s.id}">${s.title}</a>`).join('')}</aside><main><header><button onclick="window.print()">打印 / 另存为PDF</button><div class="meta">需求文档 V5.0 · 2026-12-01</div><h1>仓库成本计费与费用统计</h1><p>本期：拣货、打包直接数量计费。模块结构支持后续节点与收入业务接入。</p></header>${entry}${sections.map(s=>`<section id="${s.id}"><h2>${s.title}</h2>${s.body}</section>`).join('')}<div class="foot">仓库成本计费与费用统计 · V5.0 · 原型基线V8.14 · 2026-12-01</div></main></body></html>`;
 if(fs.existsSync('docs/requirements.html')&&!fs.existsSync('docs/requirements-v4.0.html'))fs.copyFileSync('docs/requirements.html','docs/requirements-v4.0.html');
 const source=Object.fromEntries(sections.map(s=>[s.id,s]));
 const sub=(id,title,body=source[id].body)=>`<div id="${id}" class="subsection"><h3>${title}</h3>${body}</div>`;
@@ -140,7 +140,7 @@ const groups=[
   +sub('approval','2.5 审批、生效与记录')},
  {id:'expenses',title:'3. 仓库费用统计',body:'<p>获取已完成作业数据，按作业完成时间匹配生效配置并归档费用。查询时先应用数据权限，再展示汇总、人员明细与费用流水；下钻和导出沿用同一权限范围。</p>'
   +sub('data','3.1 数据获取、费用计算与归档')
-  +sub('permission','3.2 权限说明','<h4>3.2.1 功能权限与仓库范围</h4><p>进入仓库费用统计须具备该模块的查看权限。导出须另有导出权限。仓库范围限定为当前用户获授权的仓库，人员范围按下述授权确定；两者同时生效。</p><h4>3.2.2 人员数据范围</h4>'+source.permission.body.replace(`${t(['入口','控制要求'],[])}`,'').replace('<p>多项授权并存','<h4>3.2.3 查询、下钻及导出权限控制</h4><p>多项授权并存'))
+  +sub('permission','3.2 权限说明','<h4>3.2.1 功能权限与仓库范围</h4><p>进入仓库费用统计须具备该模块的查看权限。查看单据为独立按钮权限：具备权限才显示各行操作栏中的查看单据；无权限隐藏入口，服务端同时拒绝直接访问单据明细及原始依据接口。导出须另有导出权限；单据明细导出同时校验查看单据权限和导出权限。仓库范围限定为当前用户获授权的仓库，人员范围按下述授权确定；两者同时生效。</p><h4>3.2.2 人员数据范围</h4>'+source.permission.body.replace(`${t(['入口','控制要求'],[])}`,'').replace('<p>多项授权并存','<h4>3.2.3 查询、下钻及导出权限控制</h4><p>多项授权并存'))
   +sub('statistics','3.3 页面模块',feeModules)},
  {id:'extension',title:'4. 扩展结构',body:source.extension.body},
  {id:'acceptance',title:'5. 验收标准',body:source.acceptance.body},
@@ -154,9 +154,9 @@ const newNav=groups.map(s=>`<a href="#${s.id}">${s.title}</a>`+(subnav[s.id]||[]
 let finalHtml=html.replace(oldSections,newSections).replace(oldNav,newNav).replace('</style>','h4{font-size:14px;color:#355477;margin:22px 0 10px}.subsection{scroll-margin-top:24px;margin-top:32px;padding-top:8px;border-top:1px solid #e6edf5}.subnav{padding-left:22px;font-size:12px}h4{break-after:avoid}</style>');
 const cleanups=[
 ['原型入口与文档基线','相关原型'],
-['需求版本 V5.0｜日期 2026-12-01｜原型基线 V8.13。本期为直接数量计费，不采用旧工作量版文档。业务需求见下文；未确定的来源和联调口径集中列于第12章。',''],
-['V5.0 · 原型V8.13','需求文档 V5.0'],
-[' · 原型基线V8.13',''],
+['需求版本 V5.0｜日期 2026-12-01｜原型基线 V8.14。本期为直接数量计费，不采用旧工作量版文档。业务需求见下文；未确定的来源和联调口径集中列于第12章。',''],
+['V5.0 · 原型V8.14','需求文档 V5.0'],
+[' · 原型基线V8.14',''],
 ['本期开放计费配置管理和仓库费用统计。原型保留的收入入口不纳入本期业务验收。费用统计不提供收入、毛利或工作量页签，不展示工作量、总工作量或导出工作量。','本期包含计费配置管理和仓库费用统计，业务范围为拣货、打包成本计费。'],
 ['旧版拣货库位价格缺失迁移为0，保留原有金额。',''],
 ['不能用订单数、款数、件数相加作为收费依据。',''],
@@ -181,7 +181,7 @@ const cleanups=[
 ['本需求定义正式系统能力；现有静态原型仅承载交互与规则表达。','WMS接口、身份认证、权限服务及审批回调的接口协议。'],
 ['具体接口、登录态、数据权限、回调和幂等需研发落实；不能把可点击原型视为真实接入已完成。','联调前明确字段映射、鉴权方式、异常码与幂等键。'],
 ['变更记录','文档记录'],
-['依据V8.13整理当前有效需求：直接数量计费、拣货库位价格、打包件型与三边之和分列、不限范围新增修复、统计去工作量、三档数据权限、钉钉审批及扩展结构。','定义拣货、打包成本计费、配置审批、费用统计、数据权限及扩展要求。']
+['依据V8.14整理当前有效需求：直接数量计费、拣货库位价格、打包件型与三边之和分列、不限范围新增修复、统计去工作量、三档数据权限、钉钉审批及扩展结构。','定义拣货、打包成本计费、配置审批、费用统计、数据权限及扩展要求。']
 ];
 for(const [before,after] of cleanups)finalHtml=finalHtml.split(before).join(after);
 finalHtml=finalHtml.replace('入口：仓库管理 → 计费配置管理。','入口：运营系统 → 仓库系统 → 仓库费用管理 → 计费配置。')
