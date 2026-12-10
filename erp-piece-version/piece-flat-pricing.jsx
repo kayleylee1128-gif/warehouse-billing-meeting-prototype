@@ -5,11 +5,11 @@ export function PiecePricing({value,packing,readonly,onChange,mark}){
  const rows=packing?completePackRows(value?.rows):value?.rows||[],shapes=packing?orderShapes:[undefined];
  const update=(i,p)=>onChange({rows:rows.map((r,j)=>j===i?{...r,...p}:r)});
  const remove=(indices,title)=>Modal.confirm({title,okText:'删除',cancelText:'取消',onOk:()=>onChange({rows:rows.filter((_,i)=>!indices.includes(i))})});
- const rawData=shapes.flatMap(shape=>{const group=rows.map((r,i)=>({r,i})).filter(x=>!packing||x.r.shape===shape);if(packing)group.sort((a,b)=>rows.findIndex(r=>r.shape===shape&&r.min===a.r.min&&(r.max??null)===(a.r.max??null))-rows.findIndex(r=>r.shape===shape&&r.min===b.r.min&&(r.max??null)===(b.r.max??null)));return [...group.map((x,j)=>({...x,key:x.i,shape,group,span:j===0?group.length+(readonly?0:1):0})),...(!readonly?[{key:'add-'+shape,add:true,shape,group,span:0}]:[])]});
- const data=rawData.map(x=>{if(x.add||!packing||x.shape==='单品')return x;const weightGroup=x.group.filter(y=>y.r.min===x.r.min&&(y.r.max??null)===(x.r.max??null));return {...x,weightGroup,weightSpan:weightGroup[0].i===x.i?weightGroup.length:0}});
+ const rawData=shapes.flatMap(shape=>{const group=rows.map((r,i)=>({r,i})).filter(x=>!packing||x.r.shape===shape);if(packing)group.sort((a,b)=>rows.findIndex(r=>r.shape===shape&&r.weightId===a.r.weightId)-rows.findIndex(r=>r.shape===shape&&r.weightId===b.r.weightId));return [...group.map((x,j)=>({...x,key:x.i,shape,group,span:j===0?group.length+(readonly?0:1):0})),...(!readonly?[{key:'add-'+shape,add:true,shape,group,span:0}]:[])]});
+ const data=rawData.map(x=>{if(x.add||!packing||x.shape==='单品')return x;const weightGroup=x.group.filter(y=>y.r.weightId===x.r.weightId);return {...x,weightGroup,weightSpan:weightGroup[0].i===x.i?weightGroup.length:0}});
  const updateWeight=(x,p)=>onChange({rows:rows.map((r,i)=>(x.weightGroup||[x]).some(y=>y.i===i)?{...r,...p}:r)});
- const addRange=x=>onChange({rows:[...rows,{...newPieceRow(x.shape),min:x.group.at(-1)?.r.max??0}]});
- const addQuantity=x=>{const last=x.weightGroup.at(-1).r;onChange({rows:[...rows,{...newPieceRow(x.shape),min:x.r.min,max:x.r.max,qtyMin:last.qtyMax!=null?last.qtyMax+1:2,qtyMax:null}]})};
+ const addRange=x=>onChange({rows:[...rows,{...newPieceRow(x.shape),weightId:"weight-"+Date.now()+"-"+Math.random().toString(36).slice(2),min:x.group.at(-1)?.r.max??0}]});
+ const addQuantity=x=>{const last=x.weightGroup.at(-1).r;onChange({rows:[...rows,{...newPieceRow(x.shape),weightId:x.r.weightId,min:x.r.min,max:x.r.max,qtyMin:last.qtyMax!=null?last.qtyMax+1:2,qtyMax:null}]})};
  const scope=x=>(x.shape||'拣货');
  const addControl=x=>x.shape===shapes[0]?mark('pieceAdd',<Button className="piece-inline-add" type="link" onClick={()=>addRange(x)}>＋ 添加{packing?x.shape:''}重量范围</Button>):<Button className="piece-inline-add" type="link" onClick={()=>addRange(x)}>＋ 添加{packing?x.shape:''}重量范围</Button>;
  return <div className="piece-editor piece-flat">{mark('pieceRows',<Table rowKey="key" pagination={false} size="small" dataSource={data} columns={[
