@@ -3,7 +3,8 @@ import * as old from './legacy-model.mjs';
 export const orderShapes=['单品','单品多件','多品'];
 export const orderShape=(styles,items)=>styles===1?(items===1?'单品':'单品多件'):'多品';
 export const newPieceRow=shape=>({shape,min:0,max:null,itemPrice:null});
-export function directRule(rule){return {...old.directRule(rule),...(rule.id==='label'?{name:'出库贴标',labelRates:rule.labelRates||{itemPrice:null}}:{}),pieceRates:rule.pieceRates||{rows:[newPieceRow(rule.id==='pack'?'单品':undefined)]}}}
+export function completePackRows(rows=[]){return orderShapes.flatMap(shape=>{const matched=rows.filter(r=>r.shape===shape);return matched.length?matched:[newPieceRow(shape)]})}
+export function directRule(rule){return {...old.directRule(rule),...(rule.id==='label'?{name:'出库贴标',labelRates:rule.labelRates||{itemPrice:null}}:{}),pieceRates:rule.id==='pack'?{rows:completePackRows(rule.pieceRates?.rows)}:rule.pieceRates||{rows:[newPieceRow(undefined)]}}}
 export const fresh=id=>directRule(old.fresh(id));
 export const initial=()=>old.initial().map(w=>({...w,versions:[]}));
 export const directData=data=>data.map(w=>({...w,versions:w.versions.map(v=>({...v,rules:v.rules.map(directRule)}))}));
