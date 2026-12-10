@@ -1,0 +1,3 @@
+export * from './legacy-monthly-fees.mjs';
+import{buildMonth as oldBuild,addCents}from'./legacy-monthly-fees.mjs';
+export function buildMonth(month){return oldBuild(month).map(w=>{const charges=w.charges.map(c=>{const rate=c.itemRate??.1;return {...c,cents:Math.round(c.items*rate*100),styleRate:undefined,locationRate:undefined,difficulty:undefined,itemRate:rate,workComponents:[{rule:c.node==='pick'?'拣货件数':'打包件数',qty:c.items,unit:'件'}],quantityLabel:c.items+' 件',formula:c.items+' 件 × '+rate+' 元/件',matched:c.node==='pick'?'单件实重 0–不限kg':c.structure+' · 单件实重 0–不限kg'}});return {...w,charges,cents:addCents(charges)}})}
