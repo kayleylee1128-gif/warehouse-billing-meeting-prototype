@@ -1,0 +1,34 @@
+{
+  "archivedAt": "2026-12-10",
+  "version": "V8.15",
+  "files": [
+    {
+      "file": "fees-v8.6.html",
+      "sha256": "0375f4cde0485728b6399758daa85159fe2d84ef7201c794e76edbb7551469de"
+    },
+    {
+      "file": "fees.html",
+      "sha256": "1f31e6df8853fed5d77b6f07080f45bbffbf8175298be10d79aa433ae8dc4595"
+    },
+    {
+      "file": "index-v8.6.html",
+      "sha256": "aa3f01be16304c2beb980d44222eb68e21297ec78c776403f8f7a7e703cbf293"
+    },
+    {
+      "file": "index.html",
+      "sha256": "0a58ccc522e487faa648a2c08c7abf2d249d0e0a427b07529ef8699be6a726dd"
+    },
+    {
+      "file": "requirements-v5.0.html",
+      "sha256": "bc19e40389acc221f648f36121793be4b8a9b507132872af6021e38941b69f3e"
+    },
+    {
+      "file": "requirements.html",
+      "sha256": "bc19e40389acc221f648f36121793be4b8a9b507132872af6021e38941b69f3e"
+    },
+    {
+      "file": "warehouse-billing-offline.zip",
+      "sha256": "73ab0623709b9f62783c5f4f5548c0cc42b35dec286d5421de797573839c1c00"
+    }
+  ]
+}
