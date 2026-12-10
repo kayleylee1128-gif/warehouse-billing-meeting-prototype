@@ -1,0 +1,2 @@
+import React from'react';import{InputNumber,Table}from'antd';
+export function LabelPricing({value,onChange,readonly,mark}){return mark('labelPrice',<div className="piece-editor piece-flat"><Table rowKey="id" pagination={false} dataSource={[{id:'label',itemPrice:value?.itemPrice}]} columns={[{title:'计费数量',render:()=> '贴标任务实际完成件数'},{title:'每件单价（元/件）',width:240,render:(_,r)=><InputNumber aria-label="贴标每件单价" min={0} precision={4} placeholder="请输入" value={r.itemPrice} disabled={readonly} style={{width:150}} onChange={itemPrice=>onChange({itemPrice})}/>}]} /></div>)}
