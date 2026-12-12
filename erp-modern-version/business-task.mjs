@@ -1,2 +1,2 @@
-export const taskNumberTitle=node=>node==='pick'?'拣货任务号':'打包任务号';
-export function businessTaskNumber(node,record={},charge={}){if(node==='label')return record.packingTaskNo||charge.packingTaskNo||'—';if(node==='pack')return record.packingTaskNo||charge.packingTaskNo||record.task||'—';return record.pickingTaskNo||charge.pickingTaskNo||record.task||'—'}
+export const taskNumberTitle=node=>node==='pick'?'拣货任务号':node==='pack'?'打包单号':'打包任务号';
+export function businessTaskNumber(node,record={},charge={}){if(node==='label')return record.packingTaskNo||charge.packingTaskNo||'—';if(node==='pack')return record.packingNo||charge.packingNo||record.packingTaskNo||charge.packingTaskNo||record.task||'—';return record.pickingTaskNo||charge.pickingTaskNo||record.task||'—'}
